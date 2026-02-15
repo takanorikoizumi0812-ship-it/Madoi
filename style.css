@@ -1,371 +1,226 @@
-/* --- デザインシステム：知の標準化 --- */
+/* --- Sophisticated Design System --- */
 :root {
-    --madoi-green: #97cb6a;  /* 組織を象徴する若草色 */
-    --madoi-black: #1a1a1a;  /* 深みのある黒 */
-    --madoi-white: #ffffff;
-    --text-gray: #cccccc;
-    --font-main: 'Noto Sans JP', sans-serif;
+    --hb-green: #97cb6a;
+    --hb-black: #0f0f0f; /* より深い漆黒へ */
+    --hb-white: #ffffff;
+    --hb-gray-dark: #1a1a1a;
+    --hb-gray-light: #f5f7f9;
+    --hb-text-muted: #888888;
+    
+    /* 余白の黄金律：1rem = 16px */
+    --space-sm: 1.5rem;   /* 24px */
+    --space-md: 4rem;     /* 64px */
+    --space-lg: 10rem;    /* 160px: セクション間の贅沢な余白 */
+    
+    --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* --- リセット & 基本設定 --- */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
+/* --- Base & Typography --- */
 body {
-    font-family: var(--font-main);
-    background-color: var(--madoi-black);
-    color: var(--madoi-white);
-    line-height: 1.6;
+    font-family: 'Inter', 'Noto Sans JP', sans-serif;
+    background-color: var(--hb-white);
+    color: var(--hb-black);
+    line-height: 1.8;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased; /* 文字をよりシャープに表示 */
 }
 
+/* --- Layout Engine --- */
 .container {
-    max-width: 1100px;
+    max-width: 1280px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 var(--space-md);
 }
 
-.section-title {
-    font-size: 2.5rem;
-    color: var(--madoi-green);
-    margin-bottom: 2rem;
+.hb-section {
+    padding: var(--space-lg) 0;
+}
+
+/* --- Hero: 圧倒的な第一印象 --- */
+.hb-hero {
+    background-color: var(--hb-black);
+    color: var(--hb-white);
+    padding: 12rem 0;
+    overflow: hidden;
+}
+
+.hb-hero__title {
+    font-size: clamp(3rem, 8vw, 6rem); /* 画面サイズに合わせて自動調整 */
+    line-height: 1.05;
+    font-weight: 700;
+    margin-bottom: var(--space-md);
+    animation: fadeInUp 1s var(--transition-smooth);
+}
+
+.highlight {
+    color: var(--hb-green);
+    position: relative;
+    display: inline-block;
+}
+
+/* --- Work Items: システムの美学 --- */
+.works-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px; /* 境界線を極細に */
+    background-color: #eee; /* グリッド線の色 */
+    border: 1px solid #eee;
+}
+
+.work-item {
+    background-color: var(--hb-white);
+    padding: var(--space-md);
+    aspect-ratio: 4 / 5;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+}
+
+.work-item:hover {
+    background-color: var(--hb-gray-light);
+    transform: translateY(-5px);
+}
+
+.work-item h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.4;
+}
+
+/* --- Standardization Box: 投資家への信頼 --- */
+.standard-box {
+    border: 1px solid var(--hb-black);
+    padding: 8rem var(--space-md);
     text-align: center;
-    letter-spacing: 0.1em;
+    position: relative;
 }
 
-/* --- ヘッダー --- */
-.header {
+.standard-box::before {
+    content: "SYSTEM";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 0 1rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+}
+
+/* --- Animations: 問いの石の波紋 --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* スクロールリビール（JavaScriptで制御） */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: var(--transition-smooth);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* KBI風：強みのグリッド */
+.strength-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.strength-item {
+    background: #fff;
+    padding: 40px;
+    border: 1px solid #eee;
+    transition: var(--transition-smooth);
+}
+
+.strength-item:hover {
+    border-color: var(--hb-green);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.strength-num {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #f0f0f0;
+    line-height: 1;
+    margin-bottom: 15px;
+}
+
+/* KBI風：プロセスのステップ表示 */
+.flow-container {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    padding: 20px 5%;
-    background-color: rgba(26, 26, 26, 0.95);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    border-bottom: 1px solid #333;
-}
-
-.header__logo img {
-    height: 40px; /* ロゴに合わせて調整してください */
-}
-
-.header__nav ul {
-    display: flex;
-    list-style: none;
-}
-
-.header__nav a {
-    color: var(--madoi-white);
-    text-decoration: none;
-    margin-left: 25px;
-    font-weight: bold;
-    font-size: 0.9rem;
-    transition: color 0.3s;
-}
-
-.header__nav a:hover {
-    color: var(--madoi-green);
-}
-
-/* --- ヒーローセクション --- */
-.hero {
-    height: 90vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
-}
-
-.hero__title {
-    font-size: 3.5rem;
-    margin-bottom: 1.5rem;
-    font-weight: 700;
-}
-
-.hero__sub {
-    font-size: 1.2rem;
-    color: var(--text-gray);
-    margin-bottom: 2.5rem;
-}
-
-.btn {
-    display: inline-block;
-    padding: 15px 40px;
-    background-color: var(--madoi-green);
-    color: var(--madoi-black);
-    text-decoration: none;
-    font-weight: bold;
-    border-radius: 5px;
-    transition: transform 0.3s, background-color 0.3s;
-}
-
-.btn:hover {
-    transform: translateY(-3px);
-    background-color: #a8d67c;
-}
-
-/* --- ミッション & ストラテジー --- */
-.mission, .strategy, .value, .works, .team {
-    padding: 100px 0;
-    border-bottom: 1px solid #333;
-}
-
-.mission__text {
-    font-size: 1.8rem;
-    text-align: center;
-    font-weight: bold;
-    margin-bottom: 1rem;
-}
-
-.mission__desc {
-    text-align: center;
-    color: var(--text-gray);
-    max-width: 700px;
-    margin: 0 auto;
-}
-
-.strategy h3 {
-    color: var(--madoi-green);
-    font-size: 1.5rem;
-    margin-bottom: 1.5rem;
-    text-align: center;
-}
-
-/* --- バリュー (Value Grid) --- */
-.value__grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
-}
-
-.value__item {
-    padding: 30px;
-    background: #252525;
-    border-left: 5px solid var(--madoi-green);
-}
-
-.value__item h4 {
-    font-size: 1.2rem;
-    margin-bottom: 1rem;
-    color: var(--madoi-green);
-}
-
-/* --- 実績 (Works Card) --- */
-.works__grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 40px;
-}
-
-.work-card {
-    background: #ffffff;
-    color: var(--madoi-black);
-    padding: 40px;
+    margin-top: 60px;
     position: relative;
-    border-radius: 2px;
 }
 
-.work-card__number {
+/* ステップを繋ぐ線 */
+.flow-container::after {
+    content: '';
     position: absolute;
-    top: 20px;
-    right: 20px;
-    font-size: 3rem;
-    font-weight: bold;
-    color: #f0f0f0;
+    top: 30px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: #ddd;
     z-index: 1;
 }
 
-.work-card h3, .work-card p, .work-card ul {
-    position: relative;
-    z-index: 2;
-}
-
-.work-card h3 {
-    margin-bottom: 1rem;
-    font-size: 1.3rem;
-}
-
-.work-card__results {
-    list-style: none;
-    margin: 1.5rem 0;
-    padding: 10px;
-    background: #f9f9f9;
-    border-radius: 5px;
-}
-
-.work-card__results li {
-    font-weight: bold;
-    color: #444;
-}
-
-.work-card--coming {
-    background: transparent;
-    border: 2px dashed #444;
-    color: var(--text-gray);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* --- チーム --- */
-.team__grid {
-    display: flex;
-    justify-content: space-around;
-    gap: 40px;
-}
-
-.member {
+.flow-step {
     flex: 1;
+    background: #fff;
+    padding: 30px 20px;
+    margin: 0 10px;
+    z-index: 2;
+    border: 1px solid #eee;
     text-align: center;
-    padding: 20px;
 }
 
-.member h4 {
-    font-size: 1.5rem;
-    margin-bottom: 10px;
-    color: var(--madoi-green);
-}
-
-/* --- フッター --- */
-.footer {
-    padding: 50px 0;
-    text-align: center;
-    color: #666;
+.step-label {
+    background: var(--hb-black);
+    color: #fff;
+    padding: 4px 12px;
     font-size: 0.8rem;
+    display: inline-block;
+    margin-bottom: 15px;
 }
 
-/* --- レスポンシブ対応：スマホで見ても崩れない設計 --- */
-@media (max-width: 768px) {
-    .hero__title { font-size: 2.5rem; }
-    .team__grid { flex-direction: column; }
-    .header__nav { display: none; } /* スマホ用ナビは後ほど拡張可能 */
+/* 全体のトーン調整 */
+.hb-bg-gray {
+    background-color: #f9f9fb;
 }
-
-/* --- マトリックス図のスタイリング --- */
-.matrix {
-    position: relative;
-    max-width: 600px;
-    margin: 4rem auto;
-    padding: 20px;
-}
-
-.matrix__grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
-    gap: 10px;
-    border-left: 3px solid var(--madoi-green);
-    border-bottom: 3px solid var(--madoi-green);
-}
-
-.matrix__item {
-    background: #252525;
-    height: 180px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 15px;
-    font-size: 0.9rem;
-    color: var(--text-gray);
+/* ヒーローセクションを単なる黒から「奥行きのある黒」へ */
+.hb-hero {
+    background: radial-gradient(circle at center, #252525 0%, #0f0f0f 100%);
     position: relative;
 }
 
-/* スライドを参考にした第2領域のハイライト */
-.matrix__item--highlight {
-    border: 3px solid var(--madoi-green);
-    background: rgba(151, 203, 106, 0.1);
-    color: var(--madoi-white);
+/* 背景に「知のグリッド」をうっすら配置するテクニック */
+.hb-section--grid {
+    background-color: var(--hb-white);
+    background-image: radial-gradient(#e0e0e0 1px, transparent 1px);
+    background-size: 30px 30px; /* 30pxおきに薄いドット */
 }
 
-.matrix__label {
-    font-size: 0.7rem;
-    font-weight: bold;
-    margin-bottom: 5px;
-}
-
-.matrix__badge {
-    position: absolute;
-    bottom: 10px;
-    background: var(--madoi-green);
-    color: var(--madoi-black);
-    font-size: 0.6rem;
-    padding: 2px 8px;
-    font-weight: bold;
-    border-radius: 10px;
-}
-
-.matrix__axis-y {
-    position: absolute;
-    top: -30px;
-    left: 0;
-    font-size: 0.8rem;
-    color: var(--madoi-green);
-}
-
-.matrix__axis-x {
-    position: absolute;
-    bottom: -30px;
-    right: 0;
-    font-size: 0.8rem;
-    color: var(--madoi-green);
-}
-
-/* --- 問い合わせフォームのスタイリング --- */
-.contact-form {
-    max-width: 700px;
-    margin: 0 auto;
-    background: #252525;
-    padding: 40px;
-    border-radius: 5px;
-}
-
-.contact__intro {
-    text-align: center;
-    margin-bottom: 2rem;
-    color: var(--text-gray);
-}
-
-.form-group {
-    margin-bottom: 20px;
-}
-
-.form-group label {
-    display: block;
-    margin-bottom: 8px;
-    font-size: 0.9rem;
-    font-weight: bold;
-    color: var(--madoi-green);
-}
-
-.form-group input, 
-.form-group textarea {
-    width: 100%;
-    padding: 12px;
-    background: #1a1a1a;
-    border: 1px solid #444;
-    color: var(--madoi-white);
-    border-radius: 4px;
-    font-family: inherit;
-}
-
-.form-group input:focus, 
-.form-group textarea:focus {
-    outline: none;
-    border-color: var(--madoi-green);
-}
-
-.btn--submit {
-    width: 100%;
-    cursor: pointer;
-    border: none;
+/* セクションの境界線を「色」ではなく「余白と質感」で分ける */
+.hb-bg-light {
+    background-color: #f4f7f9; /* KBI風の目に優しい薄グレー */
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
 }

@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+@import "tailwindcss";
+
+@theme {
+  /* ここにHighBridge専用の色を定義します */
+  --color-hb-green: #97CB6A;
+  --color-hb-navy: #002B5B;
+  --color-hb-black: #0F0F0F;
+  --color-hb-gray: #F8F9FA;
+
+  /* 背景のドットグリッド（知のテクスチャ） */
+  --background-image-grid-pattern: radial-gradient(#e5e7eb 1px, transparent 1px);
+}
