@@ -1,0 +1,371 @@
+/* --- デザインシステム：知の標準化 --- */
+:root {
+    --madoi-green: #97cb6a;  /* 組織を象徴する若草色 */
+    --madoi-black: #1a1a1a;  /* 深みのある黒 */
+    --madoi-white: #ffffff;
+    --text-gray: #cccccc;
+    --font-main: 'Noto Sans JP', sans-serif;
+}
+
+/* --- リセット & 基本設定 --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--madoi-black);
+    color: var(--madoi-white);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: var(--madoi-green);
+    margin-bottom: 2rem;
+    text-align: center;
+    letter-spacing: 0.1em;
+}
+
+/* --- ヘッダー --- */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: rgba(26, 26, 26, 0.95);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #333;
+}
+
+.header__logo img {
+    height: 40px; /* ロゴに合わせて調整してください */
+}
+
+.header__nav ul {
+    display: flex;
+    list-style: none;
+}
+
+.header__nav a {
+    color: var(--madoi-white);
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.header__nav a:hover {
+    color: var(--madoi-green);
+}
+
+/* --- ヒーローセクション --- */
+.hero {
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+}
+
+.hero__title {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+}
+
+.hero__sub {
+    font-size: 1.2rem;
+    color: var(--text-gray);
+    margin-bottom: 2.5rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 40px;
+    background-color: var(--madoi-green);
+    color: var(--madoi-black);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    background-color: #a8d67c;
+}
+
+/* --- ミッション & ストラテジー --- */
+.mission, .strategy, .value, .works, .team {
+    padding: 100px 0;
+    border-bottom: 1px solid #333;
+}
+
+.mission__text {
+    font-size: 1.8rem;
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.mission__desc {
+    text-align: center;
+    color: var(--text-gray);
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.strategy h3 {
+    color: var(--madoi-green);
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* --- バリュー (Value Grid) --- */
+.value__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.value__item {
+    padding: 30px;
+    background: #252525;
+    border-left: 5px solid var(--madoi-green);
+}
+
+.value__item h4 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: var(--madoi-green);
+}
+
+/* --- 実績 (Works Card) --- */
+.works__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.work-card {
+    background: #ffffff;
+    color: var(--madoi-black);
+    padding: 40px;
+    position: relative;
+    border-radius: 2px;
+}
+
+.work-card__number {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 3rem;
+    font-weight: bold;
+    color: #f0f0f0;
+    z-index: 1;
+}
+
+.work-card h3, .work-card p, .work-card ul {
+    position: relative;
+    z-index: 2;
+}
+
+.work-card h3 {
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.work-card__results {
+    list-style: none;
+    margin: 1.5rem 0;
+    padding: 10px;
+    background: #f9f9f9;
+    border-radius: 5px;
+}
+
+.work-card__results li {
+    font-weight: bold;
+    color: #444;
+}
+
+.work-card--coming {
+    background: transparent;
+    border: 2px dashed #444;
+    color: var(--text-gray);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- チーム --- */
+.team__grid {
+    display: flex;
+    justify-content: space-around;
+    gap: 40px;
+}
+
+.member {
+    flex: 1;
+    text-align: center;
+    padding: 20px;
+}
+
+.member h4 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: var(--madoi-green);
+}
+
+/* --- フッター --- */
+.footer {
+    padding: 50px 0;
+    text-align: center;
+    color: #666;
+    font-size: 0.8rem;
+}
+
+/* --- レスポンシブ対応：スマホで見ても崩れない設計 --- */
+@media (max-width: 768px) {
+    .hero__title { font-size: 2.5rem; }
+    .team__grid { flex-direction: column; }
+    .header__nav { display: none; } /* スマホ用ナビは後ほど拡張可能 */
+}
+
+/* --- マトリックス図のスタイリング --- */
+.matrix {
+    position: relative;
+    max-width: 600px;
+    margin: 4rem auto;
+    padding: 20px;
+}
+
+.matrix__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 10px;
+    border-left: 3px solid var(--madoi-green);
+    border-bottom: 3px solid var(--madoi-green);
+}
+
+.matrix__item {
+    background: #252525;
+    height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 15px;
+    font-size: 0.9rem;
+    color: var(--text-gray);
+    position: relative;
+}
+
+/* スライドを参考にした第2領域のハイライト */
+.matrix__item--highlight {
+    border: 3px solid var(--madoi-green);
+    background: rgba(151, 203, 106, 0.1);
+    color: var(--madoi-white);
+}
+
+.matrix__label {
+    font-size: 0.7rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.matrix__badge {
+    position: absolute;
+    bottom: 10px;
+    background: var(--madoi-green);
+    color: var(--madoi-black);
+    font-size: 0.6rem;
+    padding: 2px 8px;
+    font-weight: bold;
+    border-radius: 10px;
+}
+
+.matrix__axis-y {
+    position: absolute;
+    top: -30px;
+    left: 0;
+    font-size: 0.8rem;
+    color: var(--madoi-green);
+}
+
+.matrix__axis-x {
+    position: absolute;
+    bottom: -30px;
+    right: 0;
+    font-size: 0.8rem;
+    color: var(--madoi-green);
+}
+
+/* --- 問い合わせフォームのスタイリング --- */
+.contact-form {
+    max-width: 700px;
+    margin: 0 auto;
+    background: #252525;
+    padding: 40px;
+    border-radius: 5px;
+}
+
+.contact__intro {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--text-gray);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--madoi-green);
+}
+
+.form-group input, 
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    background: #1a1a1a;
+    border: 1px solid #444;
+    color: var(--madoi-white);
+    border-radius: 4px;
+    font-family: inherit;
+}
+
+.form-group input:focus, 
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--madoi-green);
+}
+
+.btn--submit {
+    width: 100%;
+    cursor: pointer;
+    border: none;
+}
